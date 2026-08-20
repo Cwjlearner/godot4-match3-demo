@@ -39,6 +39,7 @@
 | 本地化 | `scripts/autoloads/localization.gd` | 多语言支持 |
 | 音效 | `scripts/autoloads/sound_manager.gd` | 音效管理 |
 | 对象池 | `scripts/autoloads/particle_pool.gd` | 粒子/CellView对象池 |
+| 异步加载 | `scripts/autoloads/async_loader.gd` | 资源线程预载/缓存/await_loaded |
 | 数据层 | `scripts/data/board_data.gd`、`cell_data.gd`、`level_config.gd` | 棋盘/单元格/关卡配置 |
 | 指引线 | `scripts/view/guide_line.gd` | 螺旋桨指引流光 |
 | 任务粒子 | `scripts/vfx/task_fly_particle.gd` | 消除→HUD 飞行粒子 |

@@ -18,6 +18,10 @@ const CURSOR_CLOSED: Texture2D = preload("res://assets/sprites/cursors/cursor-ha
 @export var levels: PackedStringArray = [
 	"res://resources/levels/level_01.tres",
 	"res://resources/levels/level_02.tres",
+	"res://resources/levels/level_03.tres",
+	"res://resources/levels/level_04.tres",
+	"res://resources/levels/level_05.tres",
+	"res://resources/levels/level_06.tres",
 ]
 @export var level_path: String = "res://resources/levels/level_01.tres"
 
@@ -54,7 +58,13 @@ func _connect_model(p_model: BoardModel) -> void:
 ## 按当前关卡重建模型/视图，并重建拆分出的三个处理器（持有新模型引用）
 func start_game() -> void:
 	_generation += 1
-	var config := load(level_path) as LevelConfig
+	# 首载保持同步（时序确定，现有场景测试依赖 start_game 后立即可读 model）；
+	# 加载成功后写入 AsyncLoader 缓存，重开/切关时优先命中缓存零等待。
+	var config := AsyncLoader.get_cached(level_path) as LevelConfig
+	if config == null:
+		config = load(level_path) as LevelConfig
+		if config != null:
+			AsyncLoader.cache(level_path, config)
 	if config == null:
 		push_error("GameController: 无法加载关卡 %s" % level_path)
 		return
@@ -71,8 +81,17 @@ func start_game() -> void:
 	_combo = ComboHandler.new(model, board_view, _animator, _resolver, func() -> int: return _generation)
 	if model.find_possible_move() == Vector2i(-1, -1):
 		print("警告：开局无可交换（MVP 未实现自动重排）")
+	# 当前关就绪后，后台异步预载其余关卡（切关时命中缓存零等待）
+	_preload_other_levels()
 	# HUD 等节点 _ready 晚于本控制器，开局进度事件用 deferred 补发，避免 UI 停留在初始文本
 	EventBus.task_progress_changed.emit.call_deferred(model.task_cleared, model.config.task_target)
+
+
+## 后台异步预载除当前关以外的全部关卡（AsyncLoader 内部对已缓存/已请求去重）
+func _preload_other_levels() -> void:
+	for path in levels:
+		if path != level_path and not AsyncLoader.is_loaded(path):
+			AsyncLoader.request(path, "LevelConfig")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -80,7 +99,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		match event.keycode:
 			KEY_R:
 				EventBus.restart_requested.emit()
-			KEY_1, KEY_2:
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6:
 				var idx: int = event.keycode - KEY_1
 				if idx < levels.size():
 					level_path = levels[idx]

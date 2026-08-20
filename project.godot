@@ -21,6 +21,7 @@ EventBus="*res://scripts/autoloads/event_bus.gd"
 Localization="*res://scripts/autoloads/localization.gd"
 SoundManager="*res://scripts/autoloads/sound_manager.gd"
 ParticlePool="*res://scripts/autoloads/particle_pool.gd"
+AsyncLoader="*res://scripts/autoloads/async_loader.gd"
 BreakpointRuntimeBridge="*res://addons/breakpoint_mcp/runtime_bridge.gd"
 
 [display]
