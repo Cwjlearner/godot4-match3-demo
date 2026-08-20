@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://cfo7nnqkwyuqp"]
+
+[ext_resource type="Script" uid="uid://bf7jbla7ggu77" path="res://scripts/view/board_view.gd" id="1_bv"]
+[ext_resource type="Script" uid="uid://dirnuehi5ffum" path="res://scripts/game_controller.gd" id="2_gc"]
+[ext_resource type="Script" uid="uid://bo2fhgpd3t5p0" path="res://scripts/ui/hud.gd" id="3_hud"]
+[ext_resource type="Texture2D" uid="uid://domtn1215punl" path="res://assets/sprites/backgrounds/background.png" id="4_bg"]
+[ext_resource type="Script" uid="uid://dpom4ux7m06w4" path="res://scripts/vfx/weather_layer.gd" id="5_wl"]
+[ext_resource type="Script" uid="uid://dedyx1ckj2o6m" path="res://scripts/ui/onboarding.gd" id="6_on"]
+
+[node name="Main" type="Node2D" unique_id=1812697039]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=32347646]
+position = Vector2(640, 360)
+texture = ExtResource("4_bg")
+
+[node name="BoardView" type="Node2D" parent="." unique_id=1822287489]
+unique_name_in_owner = true
+script = ExtResource("1_bv")
+
+[node name="GameController" type="Node" parent="." unique_id=991669860]
+unique_name_in_owner = true
+script = ExtResource("2_gc")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1508878683]
+unique_name_in_owner = true
+script = ExtResource("3_hud")
+
+[node name="TaskProgress" type="ProgressBar" parent="HUD" unique_id=1513766420]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 324.0
+offset_bottom = 52.0
+
+[node name="TaskLabel" type="Label" parent="HUD" unique_id=1149159910]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 60.0
+offset_right = 324.0
+offset_bottom = 96.0
+text = "任务进度: 0 / 6"
+
+[node name="RestartButton" type="Button" parent="HUD" unique_id=1594214070]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 96.0
+offset_right = 174.0
+offset_bottom = 128.0
+text = "重新开始"
+
+[node name="WinOverlay" type="Control" parent="HUD" unique_id=1787633278]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="HUD/WinOverlay" unique_id=966321398]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/WinOverlay" unique_id=1450689103]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/WinOverlay/CenterContainer" unique_id=323556982]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="WinLabel" type="Label" parent="HUD/WinOverlay/CenterContainer/VBoxContainer" unique_id=505636230]
+unique_name_in_owner = true
+layout_mode = 2
+text = "任务完成！"
+horizontal_alignment = 1
+
+[node name="AgainButton" type="Button" parent="HUD/WinOverlay/CenterContainer/VBoxContainer" unique_id=1607636313]
+unique_name_in_owner = true
+layout_mode = 2
+text = "再来一局"
+
+[node name="Flash" type="ColorRect" parent="HUD" unique_id=21328048]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SettingsButton" type="Button" parent="HUD" unique_id=810045804]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -132.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 56.0
+text = "设置"
+
+[node name="WeatherCanvas" type="CanvasLayer" parent="." unique_id=312910309]
+layer = 2
+
+[node name="WeatherLayer" type="Node2D" parent="WeatherCanvas" unique_id=1862190314]
+unique_name_in_owner = true
+z_index = 1000
+script = ExtResource("5_wl")
+
+[node name="Onboarding" type="CanvasLayer" parent="." unique_id=358987497]
+unique_name_in_owner = true
+layer = 100
+script = ExtResource("6_on")

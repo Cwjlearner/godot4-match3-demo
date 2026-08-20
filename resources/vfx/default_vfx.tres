@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VFXConfig" format=3 uid="uid://clhaaphm7n2h3"]
+
+[ext_resource type="Script" uid="uid://bv7xmcg76uf3a" path="res://scripts/data/vfx_config.gd" id="1_vfx"]
+[ext_resource type="FontFile" uid="uid://dsc56t2tc4uxe" path="res://assets/fonts/fffforwad.ttf" id="2_font"]
+
+[resource]
+script = ExtResource("1_vfx")
+effect_time_scale = 0.7
+combo_font = ExtResource("2_font")
+combo_font_size = 72
+combo_outline_color = Color(0.05, 0.05, 0.1, 1)
+combo_outline_size = 14
+combo_shadow_color = Color(0, 0, 0, 0.7)
+combo_shadow_offset = Vector2(5, 5)
+combo_shadow_outline_size = 10
+float_font = ExtResource("2_font")
+float_font_size_small = 18
+float_font_size_medium = 21
+float_font_size_large = 24
+float_outline_color = Color(0, 0, 0, 0.8)
+float_outline_size = 4
