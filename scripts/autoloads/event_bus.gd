@@ -6,8 +6,11 @@ extends Node
 ## 任务进度变化（当前消除数, 目标数）
 signal task_progress_changed(current: int, target: int)
 
-## 达成任务目标，胜利
-signal level_completed
+## 达成任务目标，胜利（has_next = 是否还有下一关）
+signal level_completed(has_next: bool)
+
+## 请求进入下一关（末关自动回卷第一关；GameController 订阅并计算目标关卡）
+signal next_level_requested
 
 ## 请求重新开始本关
 signal restart_requested

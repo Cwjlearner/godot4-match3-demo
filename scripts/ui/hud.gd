@@ -34,6 +34,8 @@ var _tutorial_btn: Button
 var _onboarding_btn: Button
 var _weather_btn: Button
 var _current_weather: int = 0
+## 当前关是否还有下一关（决定胜利按钮“下一关 / 重新游戏”）
+var _has_next_level: bool = false
 var _lang_btn: Button
 var _exit_btn: Button
 var _settings_close: Button
@@ -76,7 +78,7 @@ func _ready() -> void:
 	EventBus.task_fly_arrived.connect(_on_task_fly_arrived)
 	EventBus.locale_changed.connect(_on_locale_changed)
 	restart_button.pressed.connect(_on_restart_pressed)
-	again_button.pressed.connect(_on_restart_pressed)
+	again_button.pressed.connect(_on_again_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 
 	_build_settings_panel()
@@ -245,7 +247,7 @@ func _refresh_texts() -> void:
 	_apply_cjk_fonts(Localization.locale == "zh")
 	settings_button.text = Localization.t("app_settings")
 	restart_button.text = Localization.t("restart")
-	again_button.text = Localization.t("play_again")
+	again_button.text = Localization.t("next_level" if _has_next_level else "restart_game")
 	win_label.text = Localization.t("win_title")
 	_settings_title.text = Localization.t("app_settings")
 	_tutorial_btn.text = Localization.t("app_tutorial")
@@ -336,8 +338,16 @@ func _on_special_flash(pos: Vector2i) -> void:
 	_flash_tween.tween_property(flash, "modulate:a", 0.0, 0.35)
 
 
-func _on_level_completed() -> void:
+func _on_level_completed(has_next: bool) -> void:
+	_has_next_level = has_next
+	again_button.text = Localization.t("next_level" if has_next else "restart_game")
 	win_overlay.visible = true
+
+
+## 胜利弹窗按钮：非末关进下一关，末关由 GameController 回卷第一关
+func _on_again_pressed() -> void:
+	win_overlay.visible = false
+	EventBus.next_level_requested.emit()
 
 
 func _on_restart_pressed() -> void:

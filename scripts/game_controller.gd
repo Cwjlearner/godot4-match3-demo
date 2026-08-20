@@ -42,6 +42,7 @@ func _ready() -> void:
 	Input.set_custom_mouse_cursor(CURSOR_OPEN, Input.CURSOR_POINTING_HAND, Vector2(8, 4))
 	Input.set_custom_mouse_cursor(CURSOR_CLOSED, Input.CURSOR_DRAG, Vector2(8, 4))
 	EventBus.restart_requested.connect(_on_restart_requested)
+	EventBus.next_level_requested.connect(_on_next_level_requested)
 	board_view.cell_pressed.connect(_on_cell_pressed)
 	board_view.swipe_released.connect(_on_swipe_released)
 	start_game()
@@ -92,6 +93,31 @@ func _preload_other_levels() -> void:
 	for path in levels:
 		if path != level_path and not AsyncLoader.is_loaded(path):
 			AsyncLoader.request(path, "LevelConfig")
+
+
+## 当前关卡在 levels 列表中的索引；不在列表中返回 -1
+func current_level_index() -> int:
+	return levels.find(level_path)
+
+
+## 是否还有下一关
+func has_next_level() -> bool:
+	var idx := current_level_index()
+	return idx >= 0 and idx < levels.size() - 1
+
+
+## 下一关路径；末关回卷第一关（“重新游戏”语义）
+func next_level_path() -> String:
+	var idx := current_level_index()
+	if idx < 0 or idx >= levels.size() - 1:
+		return levels[0]
+	return levels[idx + 1]
+
+
+## 胜利弹窗“下一关/重新游戏”按钮：由 GameController 计算目标关卡后统一走重开流程
+func _on_next_level_requested() -> void:
+	level_path = next_level_path()
+	EventBus.restart_requested.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -248,7 +274,7 @@ func _on_task_progress_changed(current: int, target: int) -> void:
 
 
 func _on_level_completed() -> void:
-	EventBus.level_completed.emit()
+	EventBus.level_completed.emit(has_next_level())
 	EventBus.sfx_requested.emit(&"win", 1.0)
 
 
